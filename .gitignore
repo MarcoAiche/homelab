@@ -1,0 +1,13 @@
+# Secrets
+.env
+*.env
+rclone.conf
+*.key
+*.pem
+acme.json
+
+# Runtime data
+data/
+*.log
+*.db
+*.sqlite*
