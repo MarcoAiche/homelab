@@ -1,5 +1,7 @@
 # Homelab
 
+<img src="images/rack.webp" alt="Server rack with a glass door and blue lighting, holding a small display, a Raspberry Pi and a network switch" width="500">
+
 My home setup, built on two Raspberry Pi 4Bs:
 
 - **[ASRPI](asrpi)** is the server. It runs 29 Docker containers.
@@ -42,7 +44,7 @@ Grafana panels embedded in Glance:
 | [`asrpi/`](asrpi) | ASRPI's containers and compose files |
 | [`tvpi/`](tvpi) | TVPi |
 | [`scripts/`](scripts) | Host scripts |
-| [`images/`](images) | Diagram and screenshots |
+| [`images/`](images) | Photo, diagram and screenshots |
 
 ## Scripts
 
