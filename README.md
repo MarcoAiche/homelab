@@ -67,7 +67,3 @@ Wakes a PC over the LAN with `etherwake`:
 ```bash
 ./WAKE.sh <mac-address>
 ```
-
-## Secrets
-
-Never commit real credentials. Put them in `.env` files, which are gitignored, and commit a `.env.example` with empty values instead.
