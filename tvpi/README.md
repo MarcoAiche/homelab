@@ -1,5 +1,3 @@
 # TVPi
 
-Raspberry Pi 4B. Compose files go here, one folder per stack: `tvpi/<stack>/compose.yml`.
-
-Not added yet.
+Raspberry Pi 4B running Kodi. Plays media from Jellyfin on [ASRPI](../asrpi).

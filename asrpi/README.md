@@ -1,5 +1,60 @@
 # ASRPI
 
-Raspberry Pi 4B. Compose files go here, one folder per stack: `asrpi/<stack>/compose.yml`.
+Raspberry Pi 4B, the main server. External storage is mounted at `/mnt/external`.
 
-Not added yet.
+## Containers
+
+Ports are TCP on the host unless noted.
+
+| Container | Image | Port |
+| --- | --- | --- |
+| **Network** | | |
+| pihole | `pihole/pihole:latest` | 53 (TCP + UDP), 8081 (web) |
+| nginx-proxy | `nginx:latest` | 80 |
+| **Monitoring** | | |
+| grafana | `grafana/grafana:12.0.2` | 3000 |
+| prometheus | `prom/prometheus` | 9091 |
+| node_exporter | `prom/node-exporter` | 9100 |
+| observium | `dkrizic/observium:latest` | 8668 |
+| observium-db | `mariadb:11` | internal |
+| uptime-kuma | `louislam/uptime-kuma:2` | 3003 |
+| motioneye | `ghcr.io/motioneye-project/motioneye:edge` | 8765, 9081 |
+| **Management** | | |
+| portainer | `portainer/portainer-ce:latest` | 9443, 8000 |
+| glance | `glanceapp/glance:latest` | 7575 |
+| **Media** | | |
+| jellyfin | `jellyfin/jellyfin:latest` | 8096 |
+| jellyseerr | `fallenbagel/jellyseerr:latest` | 5055 |
+| radarr | `lscr.io/linuxserver/radarr:latest` | 7878 |
+| sonarr | `lscr.io/linuxserver/sonarr:latest` | 8989 |
+| prowlarr | `lscr.io/linuxserver/prowlarr:latest` | 9696 |
+| flaresolverr | `ghcr.io/flaresolverr/flaresolverr:latest` | 8191 |
+| gluetun | `qmcgaw/gluetun:latest` | 8085 |
+| qbittorrent | `lscr.io/linuxserver/qbittorrent:latest` | none published |
+| filebrowser | `filebrowser/filebrowser:s6` | 9090 |
+| **Tools** | | |
+| it-tools | `corentinth/it-tools:latest` | 8080 |
+| StrilingPDF | `docker.stirlingpdf.com/stirlingtools/stirling-pdf:latest` | 8090 |
+| metube | `ghcr.io/alexta69/metube` | 8100 |
+| convertx | `ghcr.io/c4illin/convertx:latest` | 3001 |
+| code-server | `lscr.io/linuxserver/code-server:latest` | 8443 |
+| **AI** | | |
+| open-webui | `ghcr.io/open-webui/open-webui:main` | 3002 |
+| ollama | `ollama/ollama` | 11434 |
+| **Automation** | | |
+| n8n | `docker.n8n.io/n8nio/n8n` | 5678 |
+| twitch-drops-miner | `rangermix/twitch-drops-miner:latest` | 4000 |
+
+## Compose projects
+
+The files themselves are not in this repo yet.
+
+| Project | Containers | File on ASRPI |
+| --- | --- | --- |
+| arr | 7 | `/opt/arr/docker-compose.yml` |
+| uptime-kuma | 1 | `/opt/uptime-kuma/docker-compose.yml` |
+| code-server | 1 | `/home/aiche/code-server/docker-compose.yml` |
+| motioneye | 1 | `/home/aiche/motioneye/docker-compose.yml` |
+| aiche | 1 | `docker-compose.yml` (full path not reported) |
+
+The other 18 containers are not part of a compose project.

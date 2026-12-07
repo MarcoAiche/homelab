@@ -1,48 +1,48 @@
 # Homelab
 
-My home setup: two Raspberry Pi 4Bs running self-hosted services in Docker.
+My home setup, built on two Raspberry Pi 4Bs:
+
+- **[ASRPI](asrpi)** is the server. It runs 29 Docker containers.
+- **[TVPi](tvpi)** is the media player. It runs Kodi.
 
 ## Network
 
-```mermaid
-graph LR
-    Router --- Switch
-    Switch --- ASRPI["ASRPI<br/>Raspberry Pi 4B"]
-    Switch --- TVPi["TVPi<br/>Raspberry Pi 4B"]
-    Switch --- PC[Aiche-PC]
-    Switch --- Laptop[Aiche-Laptop]
-    Phone -. ZeroTier .- ASRPI
-```
+![Network diagram: the router connects over powerline to an adapter feeding a Wi-Fi extender and an 8-port switch, which connects Aiche-PC, ASRPI and TVPi](images/network.png)
 
-Pi-hole is the local DNS server. Remote access goes through a ZeroTier mesh VPN.
+The router reaches the switch over powerline. Pi-hole on ASRPI is the local DNS server, and remote access goes through a ZeroTier mesh VPN.
 
 ## Services
 
-| Service | Purpose |
+Glance is the start page for everything:
+
+![Glance dashboard listing services by category](images/glance-services.png)
+
+| Category | Services |
 | --- | --- |
-| Docker + Portainer | Runs and manages the containers |
-| Pi-hole | Ad blocking and local DNS |
-| Nginx Proxy | Reverse proxy |
-| ZeroTier | Mesh VPN for remote access |
-| Prometheus + Node Exporter | Metrics collection |
-| Grafana | Metrics dashboards |
-| Uptime Kuma | Uptime monitoring and alerts |
-| Glance | Dashboard |
-| Jellyfin | Media server |
-| File Browser | Web file manager |
-| Node-RED | Automation flows |
-| Code-Server | VS Code in the browser |
-| Open WebUI | AI chat interface |
-| Stirling PDF | PDF tools |
-| IT Tools | Developer utilities |
+| Network | Pi-hole, nginx, ZeroTier |
+| Monitoring | Grafana, Prometheus, Node Exporter, Observium, Uptime Kuma, motionEye |
+| Management | Portainer, Glance |
+| Media | Jellyfin, Jellyseerr, Radarr, Sonarr, Prowlarr, FlareSolverr, qBittorrent, Gluetun, File Browser |
+| Tools | IT Tools, Stirling PDF, MeTube, ConvertX, Code-Server |
+| AI | Open WebUI, Ollama |
+| Automation | n8n, Twitch Drops Miner |
+
+Images and ports are listed in [ASRPI's README](asrpi).
+
+## Monitoring
+
+Grafana panels embedded in Glance:
+
+![Glance dashboard with CPU, memory and temperature graphs](images/glance-graphs.png)
 
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
-| [`asrpi/`](asrpi) | Compose files for ASRPI |
-| [`tvpi/`](tvpi) | Compose files for TVPi |
+| [`asrpi/`](asrpi) | ASRPI's containers and compose files |
+| [`tvpi/`](tvpi) | TVPi |
 | [`scripts/`](scripts) | Host scripts |
+| [`images/`](images) | Diagram and screenshots |
 
 ## Scripts
 
