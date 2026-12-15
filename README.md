@@ -50,15 +50,15 @@ Grafana panels embedded in Glance:
 
 ### `BACKUP.sh`
 
-Syncs the external drive at `/mnt/external` to Proton Drive with `rclone`, and reports each folder's result on Telegram. Runs nightly at 2 AM:
+Uploads the folders on the external drive at `/mnt/external` to Proton Drive with Proton's Drive CLI, and reports each folder's result on Telegram. Runs nightly at 2 AM:
 
 ```
 0 2 * * * /bin/bash /BACKUP.sh >> /mnt/external/Backup-Logs/backup_$(date +\%Y-\%m-\%d).log 2>&1
 ```
 
-It reads the Telegram credentials from `backup.env` in the same folder. Copy `backup.env.example` and fill it in.
+It reads `BOT_TOKEN` and `CHAT_ID` from a `backup.env` file in the same folder.
 
-`rclone sync` mirrors, so files deleted on the drive are also deleted from the backup on the next run.
+It merges into the existing backup and keeps changed files as new revisions, so files deleted from the drive stay in the backup. It skips the run if a backup is still going, and aborts if the drive isn't mounted.
 
 ### `WAKE.sh`
 
