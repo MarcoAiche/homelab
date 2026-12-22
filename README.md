@@ -4,14 +4,14 @@
 
 My home setup, built on two Raspberry Pi 4Bs:
 
-- **[ASRPI](asrpi)** is the server. It runs 29 Docker containers.
+- **[ASRPI](asrpi)** is the server. It runs 30 Docker containers.
 - **[TVPi](tvpi)** is the media player. It runs Kodi.
 
 ## Network
 
-![Network diagram: the router connects over powerline to an adapter feeding a Wi-Fi extender and an 8-port switch, which connects Aiche-PC, ASRPI and TVPi](images/network.png)
+![Network diagram: the router connects over powerline to an adapter feeding a Wi-Fi extender and an 8-port switch, which connects Aiche-PC, ASRPI, TVPi and the Hue Bridge](images/network.png)
 
-The router reaches the switch over powerline. Pi-hole on ASRPI is the local DNS server, and remote access goes through a ZeroTier mesh VPN.
+The router reaches the switch over powerline. The Philips Hue Bridge is on port 4 of the switch. Pi-hole on ASRPI is the local DNS server, and remote access goes through a ZeroTier mesh VPN.
 
 ## Services
 
@@ -27,9 +27,20 @@ Glance is the start page for everything:
 | Media | Jellyfin, Jellyseerr, Radarr, Sonarr, Prowlarr, FlareSolverr, qBittorrent, Gluetun, File Browser |
 | Tools | IT Tools, Stirling PDF, MeTube, ConvertX, Code-Server |
 | AI | Open WebUI, Ollama |
-| Automation | n8n, Twitch Drops Miner |
+| Automation | n8n, Twitch Drops Miner, Home Assistant |
 
 Images and ports are listed in [ASRPI's README](asrpi).
+
+## Smart home
+
+Home Assistant runs on ASRPI and controls:
+
+| Device | Integration | Connection |
+| --- | --- | --- |
+| Hue lights | Philips Hue | Local, through the Hue Bridge on switch port 4 |
+| Heater | Tuya | Tuya cloud, through the Smart Life account |
+| Air conditioner | Tuya | Tuya cloud, through the Smart Life account |
+| Roborock vacuum | Roborock | Local, with the Roborock cloud as fallback |
 
 ## Monitoring
 

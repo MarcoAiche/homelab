@@ -44,6 +44,7 @@ Ports are TCP on the host unless noted.
 | **Automation** | | |
 | n8n | `docker.n8n.io/n8nio/n8n` | 5678 |
 | twitch-drops-miner | `rangermix/twitch-drops-miner:latest` | 4000 |
+| homeassistant | `ghcr.io/home-assistant/home-assistant:stable` | 8123 (host network) |
 
 ## Compose projects
 
