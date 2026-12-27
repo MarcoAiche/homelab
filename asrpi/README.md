@@ -51,7 +51,7 @@ Ports are TCP on the host unless noted.
 
 ## Compose projects
 
-Only the [Paperless-ngx files](paperless) are in this repo so far.
+The files themselves are not in this repo.
 
 | Project | Containers | File on ASRPI |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ IP forwarding is enabled in `/etc/sysctl.d/99-tailscale.conf`. Key expiry is tur
 
 ## Paperless-ngx
 
-Uses SQLite and limited workers to stay light on the Pi. To set it up, copy [`docker-compose.env.example`](paperless/docker-compose.env.example) to `docker-compose.env` and fill in the secret key.
+Uses SQLite and limited workers to stay light on the Pi.
 
 | Path | Contents |
 | --- | --- |

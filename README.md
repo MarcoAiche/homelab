@@ -55,7 +55,7 @@ Grafana panels embedded in Glance:
 
 | Path | Contents |
 | --- | --- |
-| [`asrpi/`](asrpi) | ASRPI's containers and compose files |
+| [`asrpi/`](asrpi) | ASRPI's containers and setup notes |
 | [`tvpi/`](tvpi) | TVPi |
 | [`scripts/`](scripts) | Host scripts |
 | [`images/`](images) | Photo, diagram and screenshots |
