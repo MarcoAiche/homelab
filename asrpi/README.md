@@ -38,6 +38,9 @@ Ports are TCP on the host unless noted.
 | metube | `ghcr.io/alexta69/metube` | 8100 |
 | convertx | `ghcr.io/c4illin/convertx:latest` | 3001 |
 | code-server | `lscr.io/linuxserver/code-server:latest` | 8443 |
+| **Documents** | | |
+| paperless-webserver-1 | `ghcr.io/paperless-ngx/paperless-ngx:latest` | 8010 |
+| paperless-broker-1 | `docker.io/valkey/valkey:9-alpine` | internal |
 | **AI** | | |
 | open-webui | `ghcr.io/open-webui/open-webui:main` | 3002 |
 | ollama | `ollama/ollama` | 11434 |
@@ -48,7 +51,7 @@ Ports are TCP on the host unless noted.
 
 ## Compose projects
 
-The files themselves are not in this repo yet.
+Only the [Paperless-ngx files](paperless) are in this repo so far.
 
 | Project | Containers | File on ASRPI |
 | --- | --- | --- |
@@ -57,5 +60,32 @@ The files themselves are not in this repo yet.
 | code-server | 1 | `/home/aiche/code-server/docker-compose.yml` |
 | motioneye | 1 | `/home/aiche/motioneye/docker-compose.yml` |
 | aiche | 1 | `docker-compose.yml` (full path not reported) |
+| paperless | 2 | `/opt/paperless/docker-compose.yml` |
 
 The other 18 containers are not part of a compose project.
+
+## Tailscale
+
+Runs directly on the host, not in Docker. ASRPI advertises the LAN as a subnet route and ignores Tailscale's DNS settings, because it hosts Pi-hole itself:
+
+```bash
+sudo tailscale up --advertise-routes=<lan-subnet> --accept-dns=false
+```
+
+IP forwarding is enabled in `/etc/sysctl.d/99-tailscale.conf`. Key expiry is turned off for ASRPI in the Tailscale console, so the route and DNS don't drop out.
+
+## Paperless-ngx
+
+Uses SQLite and limited workers to stay light on the Pi. To set it up, copy [`docker-compose.env.example`](paperless/docker-compose.env.example) to `docker-compose.env` and fill in the secret key.
+
+| Path | Contents |
+| --- | --- |
+| `/opt/paperless/data`, `/opt/paperless/media` | Database and documents |
+| `/mnt/external/Paperless/consume` | Import folder. Files are deleted from it after import. |
+| `/mnt/external/Paperless/export` | Nightly local export, not uploaded by `BACKUP.sh` |
+
+The export runs from root's crontab:
+
+```
+30 1 * * * docker compose -f /opt/paperless/docker-compose.yml exec -T webserver document_exporter ../export --delete
+```

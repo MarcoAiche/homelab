@@ -4,14 +4,16 @@
 
 My home setup, built on two Raspberry Pi 4Bs:
 
-- **[ASRPI](asrpi)** is the server. It runs 30 Docker containers.
+- **[ASRPI](asrpi)** is the server. It runs 32 Docker containers.
 - **[TVPi](tvpi)** is the media player. It runs Kodi.
 
 ## Network
 
 ![Network diagram: the router connects over powerline to an adapter feeding a Wi-Fi extender and an 8-port switch, which connects Aiche-PC, ASRPI, TVPi and the Hue Bridge](images/network.png)
 
-The router reaches the switch over powerline. The Philips Hue Bridge is on port 4 of the switch. Pi-hole on ASRPI is the local DNS server, and remote access goes through a ZeroTier mesh VPN.
+The router reaches the switch over powerline. The Philips Hue Bridge is on port 4 of the switch. Pi-hole on ASRPI is the local DNS server.
+
+Remote access goes through [Tailscale](https://tailscale.com). ASRPI is the subnet router, so the whole LAN is reachable from outside without opening any router ports. Pi-hole is also the DNS server for Tailscale devices, so ad blocking works away from home.
 
 ## Services
 
@@ -21,11 +23,12 @@ Glance is the start page for everything:
 
 | Category | Services |
 | --- | --- |
-| Network | Pi-hole, nginx, ZeroTier |
+| Network | Pi-hole, nginx, Tailscale |
 | Monitoring | Grafana, Prometheus, Node Exporter, Observium, Uptime Kuma, motionEye |
 | Management | Portainer, Glance |
 | Media | Jellyfin, Jellyseerr, Radarr, Sonarr, Prowlarr, FlareSolverr, qBittorrent, Gluetun, File Browser |
 | Tools | IT Tools, Stirling PDF, MeTube, ConvertX, Code-Server |
+| Documents | Paperless-ngx |
 | AI | Open WebUI, Ollama |
 | Automation | n8n, Twitch Drops Miner, Home Assistant |
 
